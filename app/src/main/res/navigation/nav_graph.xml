@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_registro"
+            app:destination="@id/registroFragment" />
+        <action
+            android:id="@+id/action_login_to_inicio"
+            app:destination="@id/inicioFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_restablecerPass"
+            app:destination="@id/restablecerPassFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.InicioFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_inicio">
+        <action
+            android:id="@+id/action_inicio_to_perfil"
+            app:destination="@id/perfilFragment" />
+        <action
+            android:id="@+id/action_inicio_to_detalle"
+            app:destination="@id/detalleFragment" />
+        <action
+            android:id="@+id/action_inicio_to_adminUsuarios"
+            app:destination="@id/adminUsuariosFragment" />
+        <action
+            android:id="@+id/action_inicio_to_vender"
+            app:destination="@id/venderFragment" />
+        <action
+            android:id="@+id/action_inicio_to_busquedas"
+            app:destination="@id/busquedasFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.RegistroFragment"
+        android:label="Registro"
+        tools:layout="@layout/fragment_registro" />
+
+    <fragment
+        android:id="@+id/buscarFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.BuscarFragment"
+        android:label="Buscar"
+        tools:layout="@layout/fragment_buscar">
+        <action
+            android:id="@+id/action_buscar_to_detalle"
+            app:destination="@id/detalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/venderFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.VenderFragment"
+        android:label="Vender"
+        tools:layout="@layout/fragment_vender" />
+
+    <fragment
+        android:id="@+id/busquedasFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.BusquedasFragment"
+        android:label="Mis Búsquedas"
+        tools:layout="@layout/fragment_busquedas" />
+
+    <fragment
+        android:id="@+id/detalleFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.DetalleFragment"
+        android:label="Detalle"
+        tools:layout="@layout/fragment_detalle">
+        <argument
+            android:name="coche"
+            app:argType="es.iesagora.proyecto_intermodular.model.Coche" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.PerfilFragment"
+        android:label="Perfil"
+        tools:layout="@layout/fragment_perfil">
+        <action
+            android:id="@+id/action_perfil_to_adminUsuarios"
+            app:destination="@id/adminUsuariosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminUsuariosFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.AdminUsuariosFragment"
+        android:label="Gestión Usuarios"
+        tools:layout="@layout/fragment_admin_usuarios" />
+
+    <fragment
+        android:id="@+id/restablecerPassFragment"
+        android:name="es.iesagora.proyecto_intermodular.view.RestablecerPassFragment"
+        android:label="Restablecer Contraseña" />
+
+</navigation>
